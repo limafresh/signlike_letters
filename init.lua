@@ -37,7 +37,7 @@ for _, letter in ipairs(letters) do
 				groups.not_in_creative_inventory = 1
 			end
 
-			color_name_processed = string.gsub(color_name, "_", " ")
+			local color_name_processed = string.gsub(color_name, "_", " ")
 
 			core.register_node(nodename, {
 				description = S("Letter ") .. string.upper(letter) ..
