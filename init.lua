@@ -27,7 +27,9 @@ local S = core.get_translator("signlike_letters")
 for _, letter in ipairs(letters) do
 	for color_name, color_hex in pairs(colors) do
 		for _, glow in ipairs({0, 14}) do
-			local nodename = "signlike_letters:" .. letter .. "_" .. color_name
+			local base_nodename = "signlike_letters:" .. letter .. "_" .. color_name
+
+			local nodename = base_nodename
 			if glow > 0 then
 				nodename = nodename .. "_glow"
 			end
@@ -37,7 +39,7 @@ for _, letter in ipairs(letters) do
 				groups.not_in_creative_inventory = 1
 			end
 
-			color_name_processed = string.gsub(color_name, "_", " ")
+			local color_name_processed = string.gsub(color_name, "_", " ")
 
 			core.register_node(nodename, {
 				description = S("Letter ") .. string.upper(letter) ..
@@ -46,13 +48,20 @@ for _, letter in ipairs(letters) do
 				tiles = {letter .. ".png^[multiply:" .. color_hex},
 				inventory_image = letter .. ".png^[multiply:" .. color_hex,
 				paramtype = "light",
-				paramtype2= "wallmounted",
+				paramtype2 = "wallmounted",
 				walkable = false,
 				light_source = glow,
 				selection_box = {type = "wallmounted"},
 				legacy_wallmounted = true,
 				groups = groups,
+				drop = base_nodename,
 				on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
+					local clicker_name = clicker and clicker:get_player_name() or ""
+					if core.is_protected(pos, clicker_name) then
+						core.record_protection_violation(pos, clicker_name)
+						return
+					end
+
 					local new_name
 					if node.name:find("_glow") then
 						new_name = node.name:gsub("_glow", "")
