@@ -48,7 +48,7 @@ for _, letter in ipairs(letters) do
 				tiles = {letter .. ".png^[multiply:" .. color_hex},
 				inventory_image = letter .. ".png^[multiply:" .. color_hex,
 				paramtype = "light",
-				paramtype2= "wallmounted",
+				paramtype2 = "wallmounted",
 				walkable = false,
 				light_source = glow,
 				selection_box = {type = "wallmounted"},
