@@ -27,7 +27,9 @@ local S = core.get_translator("signlike_letters")
 for _, letter in ipairs(letters) do
 	for color_name, color_hex in pairs(colors) do
 		for _, glow in ipairs({0, 14}) do
-			local nodename = "signlike_letters:" .. letter .. "_" .. color_name
+			local base_nodename = "signlike_letters:" .. letter .. "_" .. color_name
+
+			local nodename = base_nodename
 			if glow > 0 then
 				nodename = nodename .. "_glow"
 			end
@@ -52,6 +54,7 @@ for _, letter in ipairs(letters) do
 				selection_box = {type = "wallmounted"},
 				legacy_wallmounted = true,
 				groups = groups,
+				drop = base_nodename,
 				on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
 					local new_name
 					if node.name:find("_glow") then
