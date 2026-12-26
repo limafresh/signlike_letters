@@ -56,6 +56,12 @@ for _, letter in ipairs(letters) do
 				groups = groups,
 				drop = base_nodename,
 				on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
+					local clicker_name = clicker and clicker:get_player_name() or ""
+					if core.is_protected(pos, clicker_name) then
+						core.record_protection_violation(pos, clicker_name)
+						return
+					end
+
 					local new_name
 					if node.name:find("_glow") then
 						new_name = node.name:gsub("_glow", "")
